@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Magia da Matéria e dos Átomos</title>
+    <!-- Carregando Tailwind CSS para estilos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f0f4f8; }
+        /* Estilo para as abas */
+        .tab-button.active {
+            background-color: #f97316; /* Laranja Vibe */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        /* Estilo para drag and drop (Jogo 2) */
+        .particle-container {
+            display: flex;
+            justify-content: space-around;
+            padding: 1rem;
+            min-height: 100px;
+        }
+        .particle {
+            cursor: grab;
+            transition: transform 0.2s, box-shadow 0.2s;
+            user-select: none;
+            touch-action: none; /* Importante para toque */
+        }
+        .particle:active {
+            cursor: grabbing;
+            transform: scale(1.1);
+        }
+        .drop-zone.correct {
+            border-color: #10b981; /* Verde esmeralda */
+            background-color: #d1fae5;
+        }
+        .quiz-option:hover {
+            background-color: #fef3c7;
+        }
+        .correct-answer {
+            background-color: #a7f3d0 !important;
+            border-color: #10b981 !important;
+        }
+        .incorrect-answer {
+            background-color: #fecaca !important;
+            border-color: #ef4444 !important;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <header class="text-center mb-8">
+        <h1 class="text-4xl font-extrabold text-gray-800">🔬 Aulas de Ciência Divertida para Crianças! 🚀</h1>
+        <p class="text-xl text-gray-600 mt-2">Pronta para explorar o universo minúsculo da matéria, Bela?</p>
+    </header>
+
+    <!-- Container Principal com Abas -->
+    <div class="bg-white shadow-2xl rounded-xl p-4 sm:p-8 max-w-4xl mx-auto">
+        
+        <!-- NOVO: Acesso Rápido / Links (Botões de Ação) -->
+        <div class="mb-8 p-4 bg-purple-50 rounded-lg border-l-4 border-purple-500">
+            <h3 class="text-xl font-bold text-purple-700 mb-3">🔗 Acesso Rápido às Aulas</h3>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="px-6 py-3 rounded-xl font-extrabold text-sm transition duration-300 bg-indigo-500 text-white shadow-lg hover:bg-indigo-600 transform hover:scale-105" 
+                        onclick="document.querySelector('.tab-button[data-tab-name=aula1]').click()">
+                    Aula 1: Matéria 🍎
+                </button>
+                <button class="px-6 py-3 rounded-xl font-extrabold text-sm transition duration-300 bg-indigo-500 text-white shadow-lg hover:bg-indigo-600 transform hover:scale-105" 
+                        onclick="document.querySelector('.tab-button[data-tab-name=aula2]').click()">
+                    Aula 2: Átomo Secreto ✨
+                </button>
+                <button class="px-6 py-3 rounded-xl font-extrabold text-sm transition duration-300 bg-indigo-500 text-white shadow-lg hover:bg-indigo-600 transform hover:scale-105" 
+                        onclick="document.querySelector('.tab-button[data-tab-name=aula3]').click()">
+                    Aula 3: Elementos 💚
+                </button>
+            </div>
+        </div>
+
+        <!-- Botões das Abas (Navegação principal) -->
+        <div class="flex flex-wrap justify-center gap-2 mb-6 border-b pb-4">
+            <button class="tab-button active px-4 py-2 rounded-lg font-semibold text-sm transition duration-300 bg-orange-500 text-white" 
+                    onclick="openTab(event, 'aula1')" data-tab-name="aula1">
+                Aula 1: O Que É Matéria?
+            </button>
+            <button class="tab-button px-4 py-2 rounded-lg font-semibold text-sm transition duration-300 hover:bg-orange-200" 
+                    onclick="openTab(event, 'aula2')" data-tab-name="aula2">
+                Aula 2: O Átomo Secreto
+            </button>
+            <button class="tab-button px-4 py-2 rounded-lg font-semibold text-sm transition duration-300 hover:bg-orange-200" 
+                    onclick="openTab(event, 'aula3')" data-tab-name="aula3">
+                Aula 3: Identidade dos Elementos
+            </button>
+        </div>
+
+        <!-- Conteúdo das Aulas -->
+
+        <!-- AULA 1: MATÉRIA E ÁTOMOS -->
+        <div id="aula1" class="tab-content active">
+            <h2 class="text-3xl font-bold text-orange-600 mb-4">⭐ Aula 1: Os Blocos de Montar do Universo (Matéria e Átomos)</h2>
+
+            <div class="bg-amber-50 p-4 rounded-lg mb-6 border-l-4 border-amber-400">
+                <p class="text-gray-700 text-lg">
+                    Imagina que tudo o que existe — você, sua cadeira, o ar que você respira, até o seu lanche favorito — é feito de coisinhas muito, mas muito pequenas! Essas coisinhas são a <strong>Matéria</strong>. Matéria é simplesmente tudo o que tem peso e ocupa um lugar no espaço.
+                </p>
+                <p class="text-gray-700 text-lg mt-3">
+                    E qual é o menor "tijolinho" que constrói a matéria? É o <strong>Átomo</strong>! Pense nos átomos como minúsculos Legos que se juntam de milhões de maneiras diferentes para criar tudo. Eles são tão pequenos que não dá para ver nem com o microscópio mais potente! Eles são os verdadeiros mestres de construção do universo!
+                </p>
+            </div>
+
+            <!-- JOGO 1: CLASSIFIQUE A MATÉRIA -->
+            <div class="bg-orange-100 p-6 rounded-xl shadow-inner mb-8">
+                <h3 class="text-2xl font-bold text-orange-700 mb-4">🎮 Jogo 1: Classifique a Matéria!</h3>
+                <p class="text-gray-700 mb-4">Clique se o item é feito de <strong>Matéria</strong> ou se é apenas <strong>Energia/Não-Matéria</strong>.</p>
+                
+                <div id="game1-container" class="space-y-4">
+                    <div class="flex items-center justify-between p-3 bg-white rounded-lg shadow">
+                        <span class="font-semibold text-lg">Uma maçã 🍎</span>
+                        <div class="space-x-2">
+                            <button class="game1-btn bg-green-500 text-white px-4 py-2 rounded-full font-bold hover:bg-green-600 transition" data-type="materia" data-correct="materia">Matéria</button>
+                            <button class="game1-btn bg-red-500 text-white px-4 py-2 rounded-full font-bold hover:bg-red-600 transition" data-type="nao-materia" data-correct="materia">Não-Matéria</button>
+                        </div>
+                    </div>
+                    <!-- Mais itens serão adicionados via JS -->
+                </div>
+                
+                <div id="game1-result" class="mt-4 text-center font-bold text-xl min-h-[30px]"></div>
+            </div>
+
+            <!-- QUESTIONÁRIO 1 -->
+            <div class="bg-gray-100 p-6 rounded-xl shadow-inner">
+                <h3 class="text-2xl font-bold text-gray-700 mb-4">❓ Questionário da Aula 1</h3>
+                <form id="quiz1" class="space-y-4">
+                    <!-- Q1 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">1. O que é matéria?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q1" value="a" class="mr-2">Tudo o que tem cor.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q1" value="b" class="mr-2">Tudo o que tem peso e ocupa um lugar no espaço.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q1" value="c" class="mr-2">Somente coisas vivas.</label>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">2. Qual é o "bloquinho de Lego" fundamental que constrói a matéria?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q2" value="a" class="mr-2">A molécula.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q2" value="b" class="mr-2">A célula.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q2" value="c" class="mr-2">O átomo.</label>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">3. Um pensamento ou um sonho é feito de matéria?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q3" value="a" class="mr-2">Sim, porque você pode pensar neles.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q3" value="b" class="mr-2">Não, pois não têm peso nem ocupam espaço.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q3" value="c" class="mr-2">Depende do sonho.</label>
+                    </div>
+                    <!-- Q4 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">4. Uma pedra é feita de átomos?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q4" value="a" class="mr-2">Não.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q4" value="b" class="mr-2">Sim.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q4" value="c" class="mr-2">Só se for uma pedra preciosa.</label>
+                    </div>
+                    <!-- Q5 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">5. Você consegue ver um único átomo com seus olhos?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q5" value="a" class="mr-2">Sim, se você apertar bem os olhos.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q5" value="b" class="mr-2">Não, eles são muito, muito pequenos.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q5" value="c" class="mr-2">Só no escuro.</label>
+                    </div>
+                    <button type="button" onclick="checkQuiz(1)" class="w-full bg-blue-500 text-white py-2 rounded-lg font-bold hover:bg-blue-600 transition">Ver Resultado</button>
+                    <div id="quiz1-result" class="mt-4 text-center font-bold text-lg"></div>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- AULA 2: PARTÍCULAS SUBATÔMICAS -->
+        <div id="aula2" class="tab-content">
+            <h2 class="text-3xl font-bold text-blue-600 mb-4">✨ Aula 2: As Partículas Secretas do Átomo</h2>
+
+            <div class="bg-blue-50 p-4 rounded-lg mb-6 border-l-4 border-blue-400">
+                <p class="text-gray-700 text-lg">
+                    Se o átomo é uma casa, ele tem três moradores super importantes, chamados partículas subatômicas:
+                </p>
+                <ul class="list-disc list-inside ml-4 text-lg mt-3 space-y-2">
+                    <li><strong>Prótons (Carga Positiva +):</strong> São os "chefs" da casa. Moram no centro (o <strong>Núcleo</strong>) e são muito importantes. Eles têm carga <strong>positiva</strong> (+).</li>
+                    <li><strong>Nêutrons (Carga Neutra 0):</strong> São os "seguranças" dos Prótons. Também moram no <strong>Núcleo</strong> e não têm carga nenhuma (são <strong>neutros</strong>). Eles ajudam a manter os Prótons unidos.</li>
+                    <li><strong>Elétrons (Carga Negativa -):</strong> São os "viajantes". Eles têm carga <strong>negativa</strong> (-) e ficam voando super rápido ao redor do Núcleo, como se estivessem em órbitas, criando uma "nuvem" de energia!</li>
+                </ul>
+            </div>
+
+            <!-- JOGO 2: MONTE O ÁTOMO -->
+            <div class="bg-blue-100 p-6 rounded-xl shadow-inner mb-8">
+                <h3 class="text-2xl font-bold text-blue-700 mb-4">🎮 Jogo 2: Monte o Átomo!</h3>
+                <p class="text-gray-700 mb-4">Arraste as partículas coloridas para o lugar certo (Núcleo ou Eletrosfera) para montar um átomo.</p>
+                
+                <!-- Partículas para arrastar -->
+                <div class="particle-container bg-white rounded-lg mb-6 shadow-md border-2 border-dashed border-gray-300">
+                    <div id="p1" class="particle proton bg-red-500 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold shadow-lg" data-target="nucleus" draggable="true" role="button" aria-label="Próton (Vermelho)">P+</div>
+                    <div id="n1" class="particle neutron bg-gray-500 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold shadow-lg" data-target="nucleus" draggable="true" role="button" aria-label="Nêutron (Cinza)">N⁰</div>
+                    <div id="e1" class="particle electron bg-yellow-400 w-12 h-12 rounded-full flex items-center justify-center text-gray-800 font-bold shadow-lg" data-target="electron_cloud" draggable="true" role="button" aria-label="Elétron (Amarelo)">e-</div>
+                </div>
+
+                <!-- Modelo do Átomo (Zonas de Soltura) -->
+                <div class="flex flex-col items-center">
+                    <!-- Eletrosfera (Nuvem de Elétrons) -->
+                    <div id="electron_cloud" class="drop-zone border-4 border-yellow-400 bg-yellow-50 p-6 w-3/4 h-32 rounded-full flex items-center justify-center mb-4 text-gray-600 font-semibold text-center transition duration-300" data-name="Eletrosfera">
+                        Eletrosfera (Elétrons)
+                    </div>
+                    <!-- Núcleo (Centro) -->
+                    <div id="nucleus" class="drop-zone border-4 border-red-500 bg-red-100 p-6 w-1/2 h-24 rounded-full flex items-center justify-center text-gray-800 font-semibold text-center transition duration-300" data-name="Núcleo">
+                        Núcleo (Prótons e Nêutrons)
+                    </div>
+                </div>
+                
+                <div id="game2-result" class="mt-4 text-center font-bold text-xl min-h-[30px]"></div>
+            </div>
+
+            <!-- QUESTIONÁRIO 2 -->
+            <div class="bg-gray-100 p-6 rounded-xl shadow-inner">
+                <h3 class="text-2xl font-bold text-gray-700 mb-4">❓ Questionário da Aula 2</h3>
+                <form id="quiz2" class="space-y-4">
+                    <!-- Q1 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">1. Qual é o nome do centro do átomo?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q6" value="a" class="mr-2">Eletrosfera.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q6" value="b" class="mr-2">Núcleo.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q6" value="c" class="mr-2">Massa.</label>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">2. Qual partícula tem carga positiva (+)?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q7" value="a" class="mr-2">Elétron.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q7" value="b" class="mr-2">Próton.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q7" value="c" class="mr-2">Nêutron.</label>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">3. Onde os Elétrons voam?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q8" value="a" class="mr-2">Dentro do Núcleo.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q8" value="b" class="mr-2">Ao redor do Núcleo (Eletrosfera).</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q8" value="c" class="mr-2">Em linha reta.</label>
+                    </div>
+                    <!-- Q4 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">4. Qual partícula não tem carga (é neutra)?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q9" value="a" class="mr-2">Próton.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q9" value="b" class="mr-2">Elétron.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q9" value="c" class="mr-2">Nêutron.</label>
+                    </div>
+                    <!-- Q5 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">5. Qual partícula tem carga negativa (-)?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q10" value="a" class="mr-2">Elétron.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q10" value="b" class="mr-2">Próton.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q10" value="c" class="mr-2">Nêutron.</label>
+                    </div>
+                    <button type="button" onclick="checkQuiz(2)" class="w-full bg-blue-500 text-white py-2 rounded-lg font-bold hover:bg-blue-600 transition">Ver Resultado</button>
+                    <div id="quiz2-result" class="mt-4 text-center font-bold text-lg"></div>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- AULA 3: ELEMENTOS E IDENTIDADE -->
+        <div id="aula3" class="tab-content">
+            <h2 class="text-3xl font-bold text-green-600 mb-4">💚 Aula 3: A Identidade Secreta dos Átomos (Elementos)</h2>
+
+            <div class="bg-green-50 p-4 rounded-lg mb-6 border-l-4 border-green-400">
+                <p class="text-gray-700 text-lg">
+                    Se você tem um átomo de Oxigênio e um átomo de Ouro, o que os torna diferentes? A resposta é: o número de <strong>Prótons</strong>!
+                </p>
+                <p class="text-gray-700 text-lg mt-3">
+                    O número de Prótons no Núcleo é como o RG ou CPF do átomo. Ele dá a identidade do elemento. Chamamos esse número de <strong>Número Atômico (Z)</strong>.
+                </p>
+                <ul class="list-disc list-inside ml-4 text-lg mt-3 space-y-1">
+                    <li>Se um átomo tem <strong>1 Próton (Z=1)</strong>, ele só pode ser <strong>Hidrogênio (H)</strong>.</li>
+                    <li>Se um átomo tem <strong>8 Prótons (Z=8)</strong>, ele só pode ser <strong>Oxigênio (O)</strong>.</li>
+                    <li>Se um átomo tem <strong>79 Prótons (Z=79)</strong>, ele só pode ser <strong>Ouro (Au)</strong>!</li>
+                </ul>
+                <p class="text-gray-700 text-lg mt-3">
+                    A Tabela Periódica é como um álbum de figurinhas de todos os elementos que existem!
+                </p>
+            </div>
+
+            <!-- JOGO 3: ACHE O NÚMERO ATÔMICO -->
+            <div class="bg-green-100 p-6 rounded-xl shadow-inner mb-8">
+                <h3 class="text-2xl font-bold text-green-700 mb-4">🎮 Jogo 3: Ache o Número Atômico (Z)!</h3>
+                <p class="text-gray-700 mb-4">Selecione o número de Prótons (Z) que define o elemento.</p>
+                
+                <div id="game3-container" class="space-y-4">
+                    <!-- Questões serão carregadas via JS -->
+                </div>
+
+                <div id="game3-feedback" class="mt-4 text-center font-bold text-xl min-h-[30px]"></div>
+            </div>
+
+            <!-- QUESTIONÁRIO 3 -->
+            <div class="bg-gray-100 p-6 rounded-xl shadow-inner">
+                <h3 class="text-2xl font-bold text-gray-700 mb-4">❓ Questionário da Aula 3</h3>
+                <form id="quiz3" class="space-y-4">
+                    <!-- Q1 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">1. O que define a identidade de um átomo e o torna um elemento específico?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q11" value="a" class="mr-2">O número de Elétrons.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q11" value="b" class="mr-2">O número de Nêutrons.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q11" value="c" class="mr-2">O número de Prótons.</label>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">2. Qual o nome do número que conta os Prótons?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q12" value="a" class="mr-2">Número de Massa (A).</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q12" value="b" class="mr-2">Número Atômico (Z).</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q12" value="c" class="mr-2">Número Quântico (Q).</label>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">3. Se um átomo tem 1 Próton, ele é qual elemento?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q13" value="a" class="mr-2">Oxigênio (O).</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q13" value="b" class="mr-2">Hidrogênio (H).</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q13" value="c" class="mr-2">Hélio (He).</label>
+                    </div>
+                    <!-- Q4 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">4. A Tabela Periódica é como:</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q14" value="a" class="mr-2">Um mapa de países.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q14" value="b" class="mr-2">Um álbum de figurinhas dos elementos.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q14" value="c" class="mr-2">Um livro de receitas.</label>
+                    </div>
+                    <!-- Q5 -->
+                    <div class="p-3 bg-white rounded-lg border">
+                        <p class="font-semibold mb-2">5. Se você mudar o número de Prótons de um átomo, o que acontece?</p>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q15" value="a" class="mr-2">Ele muda para outro elemento.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q15" value="b" class="mr-2">Ele fica mais pesado, mas continua o mesmo elemento.</label>
+                        <label class="block quiz-option p-2 rounded-md"><input type="radio" name="q15" value="c" class="mr-2">Ele vira um gás.</label>
+                    </div>
+                    <button type="button" onclick="checkQuiz(3)" class="w-full bg-blue-500 text-white py-2 rounded-lg font-bold hover:bg-blue-600 transition">Ver Resultado</button>
+                    <div id="quiz3-result" class="mt-4 text-center font-bold text-lg"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- FUNÇÕES DE CONTROLE DE ABAS (TABS) ---
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            
+            // Esconde todo o conteúdo das abas
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            
+            // Remove a classe 'active' de todos os botões de aba
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active", "bg-orange-500", "text-white");
+                tablinks[i].classList.add("hover:bg-orange-200");
+            }
+            
+            // Mostra a aba atual e marca o botão como ativo
+            document.getElementById(tabName).style.display = "block";
+            // Verifica se o evento é de clique ou se está sendo chamado por código
+            if (evt && evt.currentTarget) {
+                evt.currentTarget.classList.add("active", "bg-orange-500", "text-white");
+                evt.currentTarget.classList.remove("hover:bg-orange-200");
+            } else {
+                // Se for chamado via código (pelos botões de Acesso Rápido), encontra o botão de aba correspondente
+                const targetButton = document.querySelector(`.tab-button[data-tab-name="${tabName}"]`);
+                if (targetButton) {
+                    targetButton.classList.add("active", "bg-orange-500", "text-white");
+                    targetButton.classList.remove("hover:bg-orange-200");
+                }
+            }
+
+
+            // Reinicia/limpa os resultados do quiz e jogos ao trocar de aba
+            clearGameResults();
+        }
+
+        function clearGameResults() {
+             for (let i = 1; i <= 3; i++) {
+                const quizResult = document.getElementById(`quiz${i}-result`);
+                if (quizResult) quizResult.textContent = '';
+                const quizForm = document.getElementById(`quiz${i}`);
+                if (quizForm) {
+                    quizForm.reset();
+                    quizForm.querySelectorAll('.correct-answer, .incorrect-answer').forEach(el => {
+                        el.classList.remove('correct-answer', 'incorrect-answer');
+                        el.style.backgroundColor = '';
+                    });
+                }
+            }
+            document.getElementById('game1-result').textContent = '';
+            document.getElementById('game3-feedback').textContent = '';
+            
+            // Resetar Jogo 2 (Partículas)
+            const nucleus = document.getElementById('nucleus');
+            const electronCloud = document.getElementById('electron_cloud');
+            const particleContainer = document.querySelector('.particle-container');
+            const particles = document.querySelectorAll('.particle');
+            
+            if (nucleus) nucleus.classList.remove('correct');
+            if (electronCloud) electronCloud.classList.remove('correct');
+            const game2Result = document.getElementById('game2-result');
+            if (game2Result) game2Result.textContent = '';
+
+            particles.forEach(p => {
+                p.style.transform = 'translate(0, 0)'; // Reset position
+                particleContainer.appendChild(p);
+                p.draggable = true; // Re-habilita o drag
+            });
+            
+            // Recarrega o Jogo 1 e 3 para a primeira pergunta
+            game1Index = 0;
+            game1Score = 0;
+            loadGame1Item();
+            currentQuiz3QuestionIndex = 0;
+            game3Score = 0;
+            loadGame3Question();
+        }
+
+
+        // --- FUNÇÕES DOS QUESTIONÁRIOS (QUIZ) ---
+
+        const QUIZ_ANSWERS = {
+            // Quiz 1: Matéria e Átomos
+            'quiz1': { 'q1': 'b', 'q2': 'c', 'q3': 'b', 'q4': 'b', 'q5': 'b' },
+            // Quiz 2: Partículas
+            'quiz2': { 'q6': 'b', 'q7': 'b', 'q8': 'b', 'q9': 'c', 'q10': 'a' },
+            // Quiz 3: Elementos
+            'quiz3': { 'q11': 'c', 'q12': 'b', 'q13': 'b', 'q14': 'b', 'q15': 'a' }
+        };
+
+        function checkQuiz(quizNumber) {
+            const formId = `quiz${quizNumber}`;
+            const form = document.getElementById(formId);
+            const resultDiv = document.getElementById(`${formId}-result`);
+            const answers = QUIZ_ANSWERS[formId];
+            let score = 0;
+            const totalQuestions = Object.keys(answers).length;
+
+            form.querySelectorAll('label').forEach(label => {
+                label.classList.remove('correct-answer', 'incorrect-answer');
+                label.style.backgroundColor = ''; 
+                label.style.borderColor = 'inherit';
+            });
+
+            for (const question in answers) {
+                const selected = form.querySelector(`input[name="${question}"]:checked`);
+                const correctAnswer = answers[question];
+                
+                // Marca a resposta correta
+                form.querySelector(`input[name="${question}"][value="${correctAnswer}"]`).closest('label').classList.add('correct-answer');
+
+                if (selected) {
+                    const selectedValue = selected.value;
+                    const selectedLabel = selected.closest('label');
+
+                    if (selectedValue === correctAnswer) {
+                        score++;
+                        // A resposta já foi marcada como correta acima, mas garante a cor
+                        selectedLabel.classList.add('correct-answer'); 
+                    } else {
+                        // Marca a resposta errada selecionada
+                        selectedLabel.classList.add('incorrect-answer');
+                    }
+                }
+            }
+
+            resultDiv.textContent = `Você acertou ${score} de ${totalQuestions} perguntas! ${score === totalQuestions ? 'Parabéns!' : 'Tente novamente!'}`;
+            resultDiv.classList.remove('text-red-600', 'text-green-600');
+            resultDiv.classList.add(score === totalQuestions ? 'text-green-600' : 'text-red-600');
+        }
+
+        // --- FUNÇÕES DO JOGO 1: CLASSIFIQUE A MATÉRIA ---
+        
+        const game1Items = [
+            { name: "Sua respiração 💨", correct: "materia" },
+            { name: "O calor do Sol 🔥", correct: "nao-materia" },
+            { name: "Um copo d'água 💧", correct: "materia" },
+            { name: "A luz de uma lâmpada 💡", correct: "nao-materia" },
+            { name: "O ar dentro de um balão 🎈", correct: "materia" }
+        ];
+
+        let game1Index = 0;
+        let game1Score = 0;
+        const game1Container = document.getElementById('game1-container');
+        const game1Result = document.getElementById('game1-result');
+
+        function loadGame1Item() {
+            if (!game1Container || !game1Result) return; // Proteção se a aba não estiver visível
+            
+            if (game1Index < game1Items.length) {
+                const item = game1Items[game1Index];
+                const itemHtml = `
+                    <div id="game1-item-${game1Index}" class="flex items-center justify-between p-3 bg-white rounded-lg shadow transition duration-300">
+                        <span class="font-semibold text-lg text-gray-800">${item.name}</span>
+                        <div class="space-x-2">
+                            <button class="game1-btn bg-green-500 text-white px-4 py-2 rounded-full font-bold hover:bg-green-600 transition" data-type="materia" data-correct="${item.correct}">Matéria</button>
+                            <button class="game1-btn bg-red-500 text-white px-4 py-2 rounded-full font-bold hover:bg-red-600 transition" data-type="nao-materia" data-correct="${item.correct}">Não-Matéria</button>
+                        </div>
+                    </div>
+                `;
+                game1Container.innerHTML = itemHtml;
+                document.querySelectorAll('.game1-btn').forEach(btn => btn.onclick = handleGame1Click);
+            } else {
+                game1Container.innerHTML = `<p class="text-center text-2xl font-bold text-indigo-600">Fim do Jogo! Você acertou ${game1Score} de ${game1Items.length}!</p>`;
+                game1Result.textContent = 'Parabéns, você é um mestre da matéria!';
+            }
+        }
+
+        function handleGame1Click(event) {
+            const btn = event.target;
+            const selectedType = btn.getAttribute('data-type');
+            const correctType = btn.getAttribute('data-correct');
+            const itemDiv = btn.closest('div.flex');
+            
+            // Desabilita os botões do item atual
+            itemDiv.querySelectorAll('.game1-btn').forEach(b => b.disabled = true);
+
+            if (selectedType === correctType) {
+                game1Score++;
+                game1Result.textContent = '✅ Correto! Matéria tem peso e ocupa espaço (ou não).';
+                game1Result.classList.remove('text-red-600');
+                game1Result.classList.add('text-green-600');
+                itemDiv.classList.add('bg-green-100');
+            } else {
+                game1Result.textContent = '❌ Errado! Lembre-se: luz e calor não têm peso e não são matéria.';
+                game1Result.classList.remove('text-green-600');
+                game1Result.classList.add('text-red-600');
+                itemDiv.classList.add('bg-red-100');
+            }
+
+            game1Index++;
+            setTimeout(loadGame1Item, 1500); // Carrega o próximo após 1.5s
+        }
+        
+        // --- FUNÇÕES DO JOGO 2: MONTE O ÁTOMO (DRAG/TOUCH) ---
+        
+        let currentParticle = null;
+
+        function handleDragStart(e) {
+            currentParticle = e.target;
+            e.dataTransfer.setData('text/plain', e.target.id);
+            setTimeout(() => e.target.style.opacity = '0.5', 0);
+        }
+
+        function handleDragEnd(e) {
+            e.target.style.opacity = '1';
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault(); // Necessário para permitir o drop
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            if (!currentParticle) return;
+            
+            const dropZone = e.currentTarget;
+            const target = currentParticle.getAttribute('data-target');
+            const dropZoneName = dropZone.getAttribute('data-name');
+            const particleContainer = document.querySelector('.particle-container');
+            const gameResult = document.getElementById('game2-result');
+
+            if (dropZone.id === target) {
+                // CORRETO: Move a partícula visualmente e registra
+                dropZone.classList.add('correct');
+                dropZone.appendChild(currentParticle);
+                currentParticle.draggable = false;
+                gameResult.textContent = `🎉 Sucesso! O ${currentParticle.textContent} está no lugar certo (${dropZoneName}).`;
+                gameResult.classList.remove('text-red-600');
+                gameResult.classList.add('text-green-600');
+
+                // Verifica se todas as partículas foram colocadas
+                if (particleContainer.children.length === 0 && document.querySelectorAll('.particle[draggable="true"]').length === 0) {
+                    gameResult.textContent = '🥳 Átomo Completo! Você montou um átomo perfeito!';
+                }
+            } else {
+                // INCORRETO: Retorna a partícula ao container inicial
+                gameResult.textContent = `❌ Tente novamente! O ${currentParticle.textContent} não pertence à ${dropZoneName}.`;
+                gameResult.classList.remove('text-green-600');
+                gameResult.classList.add('text-red-600');
+                
+                // Move visualmente de volta (simulação simples, em um app real seria mais complexo)
+                particleContainer.appendChild(currentParticle); 
+            }
+            currentParticle = null;
+        }
+        
+        // Adiciona listeners de Drag e Drop
+        function setupGame2Listeners() {
+            document.querySelectorAll('.particle').forEach(particle => {
+                particle.addEventListener('dragstart', handleDragStart);
+                particle.addEventListener('dragend', handleDragEnd);
+            });
+
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                zone.addEventListener('dragover', handleDragOver);
+                zone.addEventListener('drop', handleDrop);
+            });
+        }
+        
+        // --- FUNÇÕES DO JOGO 3: ACHE O NÚMERO ATÔMICO ---
+        
+        const game3Questions = [
+            { element: "Hidrogênio (H) - É o mais simples!", correctZ: 1, options: [1, 2, 8, 6] },
+            { element: "Oxigênio (O) - O que respiramos!", correctZ: 8, options: [1, 8, 7, 10] },
+            { element: "Carbono (C) - Base de toda a vida!", correctZ: 6, options: [6, 12, 1, 10] },
+            { element: "Hélio (He) - Gás dos balões!", correctZ: 2, options: [2, 1, 4, 10] },
+            { element: "Nitrogênio (N) - Maior parte do ar!", correctZ: 7, options: [5, 7, 8, 9] }
+        ];
+        let currentQuiz3QuestionIndex = 0;
+        let game3Score = 0;
+        const game3Container = document.getElementById('game3-container');
+        const game3Feedback = document.getElementById('game3-feedback');
+
+        function loadGame3Question() {
+            if (!game3Container || !game3Feedback) return;
+            
+            game3Container.innerHTML = '';
+            game3Feedback.textContent = '';
+
+            if (currentQuiz3QuestionIndex < game3Questions.length) {
+                const q = game3Questions[currentQuiz3QuestionIndex];
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'p-4 bg-white rounded-lg shadow border border-green-300';
+                
+                let html = `<p class="font-bold text-xl mb-3 text-gray-700">Qual é o Número Atômico (Z) do ${q.element}?</p>`;
+                
+                q.options.sort(() => Math.random() - 0.5); // Embaralha as opções
+                
+                q.options.forEach(option => {
+                    html += `
+                        <button class="game3-option w-full text-left bg-green-50 hover:bg-green-200 p-2 my-1 rounded-md transition duration-200 font-semibold" 
+                                data-value="${option}" 
+                                data-correct="${q.correctZ}">
+                            ${option} Prótons
+                        </button>`;
+                });
+                
+                questionDiv.innerHTML = html;
+                game3Container.appendChild(questionDiv);
+                
+                document.querySelectorAll('.game3-option').forEach(btn => btn.onclick = handleGame3Click);
+
+            } else {
+                game3Container.innerHTML = `<p class="text-center text-2xl font-bold text-indigo-600">Fim do Jogo! Você acertou ${game3Score} de ${game3Questions.length}!</p>`;
+                game3Feedback.textContent = 'Incrível! Você sabe identificar os elementos!';
+                game3Feedback.classList.remove('text-red-600');
+                game3Feedback.classList.add('text-green-600');
+            }
+        }
+
+        function handleGame3Click(event) {
+            const selectedValue = parseInt(event.target.getAttribute('data-value'));
+            const correctAnswer = parseInt(event.target.getAttribute('data-correct'));
+            const allOptions = document.querySelectorAll('.game3-option');
+
+            allOptions.forEach(btn => {
+                btn.disabled = true;
+                if (parseInt(btn.getAttribute('data-value')) === correctAnswer) {
+                    btn.classList.remove('bg-green-50', 'hover:bg-green-200');
+                    btn.classList.add('bg-green-300', 'border-2', 'border-green-600');
+                } else if (btn === event.target) {
+                     btn.classList.remove('bg-green-50', 'hover:bg-green-200');
+                     btn.classList.add('bg-red-300', 'border-2', 'border-red-600');
+                }
+            });
+
+            if (selectedValue === correctAnswer) {
+                game3Score++;
+                game3Feedback.textContent = '⭐ Correto! O Número Atômico é a identidade do elemento!';
+                game3Feedback.classList.remove('text-red-600');
+                game3Feedback.classList.add('text-green-600');
+            } else {
+                game3Feedback.textContent = '😔 Errado! O número certo de Prótons é ' + correctAnswer + '.';
+                game3Feedback.classList.remove('text-green-600');
+                game3Feedback.classList.add('text-red-600');
+            }
+
+            currentQuiz3QuestionIndex++;
+            setTimeout(loadGame3Question, 1800);
+        }
+
+        // --- INICIALIZAÇÃO GERAL ---
+        window.onload = function() {
+            // Adiciona um atributo para identificar os botões de aba no Acesso Rápido
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.setAttribute('data-tab-name', btn.textContent.includes('Matéria') ? 'aula1' : (btn.textContent.includes('Átomo') ? 'aula2' : 'aula3'));
+            });
+
+            // Abre a primeira aba por padrão
+            document.querySelector('.tab-button').click();
+            // Inicializa os jogos
+            setupGame2Listeners();
+        }
+    </script>
+</body>
+</html>
